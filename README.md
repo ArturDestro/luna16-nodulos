@@ -15,20 +15,37 @@ Detector de nódulos pulmonares em tomografias de tórax, em dois estágios: um 
 4. Treino com amostragem balanceada (metade positivos por época), sem os achados excluídos pelo LUNA16, e early stopping pela AUPRC de validação.
 5. Avaliação por nódulo (FROC e CPM) com as regras do script oficial do LUNA16.
 
-## Arquivos
+## Como reproduzir
 
-| Arquivo | O que faz |
+Os notebooks rodam a partir da raiz do repositório (eles importam os `.py` e leem `data/`).
+
+**Pipeline final**
+
+| # | Notebook | O que faz | Usa |
+|---|---|---|---|
+| 1 | `pipeline_dataPrep.ipynb` | exames → patches 32³ + `manifest.csv` | dados do LUNA16 |
+| 2 | `triagem_resolucao.ipynb` | treina o modelo final nos 10 folds (`FOLDS = list(range(10))`) | `dataset.py`, `train.py`, `data/excluidos.csv` |
+| 3 | `avaliacao_oficial.ipynb` | FROC, CPM com IC e comparação pareada | `froc_luna.py`, predições do passo 2 |
+| 4 | `pipeline_completo.ipynb` | gerador próprio → modelo final → CPM nos 888 exames | `gerador.py`, pesos do passo 2 |
+| 5 | `visualizacao.ipynb` | galerias com Grad-CAM | pesos do passo 2 |
+
+Para pular o passo 2, baixe os pesos da Release (seção abaixo).
+
+**Experimentos** (como chegamos ao modelo final)
+
+| Notebook / arquivo | O que testou |
 |---|---|
-| `pipeline_dataPrep.ipynb` | exames → patches `.npy` + `manifest.csv` |
-| `validacao_cruzada.ipynb` | treino e predição nos 10 folds |
-| `avaliacao_oficial.ipynb` | FROC, CPM com IC e comparação entre modelos |
-| `triagem_fase3.ipynb`, `triagem_lr.ipynb`, `triagem_limpo.ipynb` | experimentos em 3 folds que não ajudaram |
-| `triagem_resolucao.ipynb` | **modelo final** (ResNet18 sem a redução inicial), 10 folds |
+| `validacao_cruzada.ipynb` | 3 cortes axiais × planos ortogonais, 10 folds |
+| `triagem_fase3.ipynb` | augmentation 3D (descartado) |
+| `triagem_lr.ipynb` | LR com decaimento (descartado) |
+| `triagem_limpo.ipynb` | treino sem os achados excluídos (sem ganho) |
 | `candidatos_switch.ipynb` | desenvolvimento do gerador de candidatos, passo a passo |
-| `pipeline_completo.ipynb`, `gerador.py` | pipeline completo: gerador → CNN → CPM nos 888 exames |
-| `dataset.py`, `model.py`, `train.py` | dados, rede e loop de treino |
-| `froc_luna.py` | avaliação oficial por nódulo, com testes em `teste_froc.py` |
-| `visualizacao.ipynb` | galerias de acertos, falsos positivos e perdidos com Grad-CAM |
+| `calcular_normalizacao.ipynb` | média e desvio usados no `dataset.py` |
+| `model.py` | ResNet18 original (usada pelos notebooks de experimento) |
+| `teste_froc.py` | testes da avaliação oficial |
+
+As pastas `cv/`, `cv_ortogonais/`, `triagem*/`, `avaliacao_oficial/`, `pipeline_completo/` e `visualizacao/` guardam
+os resultados (históricos de treino, tabelas e figuras) de cada notebook.
 
 ## Dados
 
