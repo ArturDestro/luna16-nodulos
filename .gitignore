@@ -1,0 +1,15 @@
+data/*
+!data/excluidos.csv
+*.pth
+*.npy
+pred_fold*.csv
+submissao_*.csv
+pipeline_completo/candidatos_subset*.csv
+pipeline_completo/pred_subset*.csv
+evaluationScript*/
+__pycache__/
+.ipynb_checkpoints/limpos.zip
+*.docx
+
+.ipynb_checkpoints/
+limpos.zip
