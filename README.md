@@ -57,7 +57,7 @@ LUNA16 no Zenodo (registros 3723295 e 4121926), em `data/`: `subset0/` a `subset
 Modelo final: ResNet18 2.5D sem a redução inicial, um checkpoint por fold (`fold0.pth` … `fold9.pth`, ~43 MB cada).
 Não estão no repositório; baixe o `modelo_final.zip` da Release e descompacte em `triagem_res/sem_reducao/`:
 
-**[link da Release v1.0]**
+[**\[link da Release v1.0\]**](https://github.com/ArturDestro/luna16-nodulos/releases/tag/1.0)
 
 O exame do subset *k* deve ser classificado pelo `fold{k}.pth`, que não o viu no treino.
 
