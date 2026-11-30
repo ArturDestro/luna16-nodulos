@@ -31,18 +31,20 @@ Os notebooks rodam a partir da raiz do repositório (eles importam os `.py` e le
 
 Para pular o passo 2, baixe os pesos da Release (seção abaixo).
 
-**Experimentos** (como chegamos ao modelo final)
+**Experimentos** (pasta `experimentos/`: como chegamos ao modelo final)
 
-| Notebook / arquivo | O que testou |
+| Arquivo | O que testou |
 |---|---|
-| `validacao_cruzada.ipynb` | 3 cortes axiais × planos ortogonais, 10 folds |
-| `triagem_fase3.ipynb` | augmentation 3D (descartado) |
-| `triagem_lr.ipynb` | LR com decaimento (descartado) |
-| `triagem_limpo.ipynb` | treino sem os achados excluídos (sem ganho) |
-| `candidatos_switch.ipynb` | desenvolvimento do gerador de candidatos, passo a passo |
-| `calcular_normalizacao.ipynb` | média e desvio usados no `dataset.py` |
+| `experimentos/validacao_cruzada.ipynb` | 3 cortes axiais × planos ortogonais, 10 folds |
+| `experimentos/triagem_fase3.ipynb` | augmentation 3D (descartado) |
+| `experimentos/triagem_lr.ipynb` | LR com decaimento (descartado) |
+| `experimentos/triagem_limpo.ipynb` | treino sem os achados excluídos (sem ganho) |
+| `experimentos/candidatos_switch.ipynb` | desenvolvimento do gerador de candidatos, passo a passo |
+| `experimentos/calcular_normalizacao.ipynb` | média e desvio usados no `dataset.py` |
 | `model.py` | ResNet18 original (usada pelos notebooks de experimento) |
 | `teste_froc.py` | testes da avaliação oficial |
+
+Os notebooks de `experimentos/` voltam para a raiz na primeira célula, então os caminhos são os mesmos do pipeline final.
 
 As pastas `cv/`, `cv_ortogonais/`, `triagem*/`, `avaliacao_oficial/`, `pipeline_completo/` e `visualizacao/` guardam
 os resultados (históricos de treino, tabelas e figuras) de cada notebook.
@@ -57,7 +59,7 @@ LUNA16 no Zenodo (registros 3723295 e 4121926), em `data/`: `subset0/` a `subset
 Modelo final: ResNet18 2.5D sem a redução inicial, um checkpoint por fold (`fold0.pth` … `fold9.pth`, ~43 MB cada).
 Não estão no repositório; baixe o `modelo_final.zip` da Release e descompacte em `triagem_res/sem_reducao/`:
 
-[**\[link da Release v1.0\]**](https://github.com/ArturDestro/luna16-nodulos/releases/tag/1.0)
+**https://github.com/ArturDestro/luna16-nodulos/releases/tag/1.0**
 
 O exame do subset *k* deve ser classificado pelo `fold{k}.pth`, que não o viu no treino.
 
